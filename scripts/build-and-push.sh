@@ -39,7 +39,7 @@ warn()  { echo -e "${YELLOW}[WARN]${NC} $1"; }
 err()   { echo -e "${RED}[ERROR]${NC} $1"; }
 
 # ---------- 解析参数 ----------
-VERSION="6.4.10"
+VERSION="6.4.15"
 
 for arg in "$@"; do
   case "$arg" in
