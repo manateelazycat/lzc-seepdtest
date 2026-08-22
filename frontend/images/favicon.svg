@@ -8,11 +8,10 @@
     <defs>
         <linearGradient id="paint0_linear_373_542" x1="2.04297" y1="8.92149" x2="17.1947"
             y2="8.92149" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#D63BC6" />
-            <stop offset="0.3478" stop-color="#7419B1" />
-            <stop offset="0.5389" stop-color="#3D06A5" />
-            <stop offset="0.7532" stop-color="#485DC4" />
-            <stop offset="1" stop-color="#5CF9FD" />
+            <stop stop-color="#FF2D2A" />
+            <stop offset="0.38" stop-color="#FF6A1A" />
+            <stop offset="0.68" stop-color="#FFB000" />
+            <stop offset="1" stop-color="#27F0FF" />
         </linearGradient>
     </defs>
 </svg>

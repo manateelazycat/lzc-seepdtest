@@ -1,6 +1,6 @@
 application:
   # 镜像地址 - 构建脚本 build-and-push.sh 会自动构建并推送该镜像
-  image: registry.lazycat.cloud/lnks/librespeed:6.4.6
+  image: registry.lazycat.cloud/lnks/librespeed:6.4.8
   subdomain: speedtest
   multi_instance: true
   environment:

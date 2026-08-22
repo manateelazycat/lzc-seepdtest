@@ -26,6 +26,7 @@ const testState = {
 window.addEventListener("DOMContentLoaded", async () => {
   createSpeedtest();
   hookUpButtons();
+  buildGaugeScales();
   startRenderingLoop();
   applySettingsJSON();
   applyServerListJSON();
@@ -296,8 +297,10 @@ function startRenderingLoop() {
   const uploadProgress = document.querySelector("#upload-gauge .progress");
   const downloadGauge = document.querySelector("#download-gauge .speed");
   const uploadGauge = document.querySelector("#upload-gauge .speed");
-  const downloadText = document.querySelector("#download-gauge span");
-  const uploadText = document.querySelector("#upload-gauge span");
+  const downloadGaugeEl = document.querySelector("#download-gauge");
+  const uploadGaugeEl = document.querySelector("#upload-gauge");
+  const downloadText = document.querySelector("#download-speed");
+  const uploadText = document.querySelector("#upload-speed");
 
   const pingAndJitter = document.querySelectorAll(".ping, .jitter");
   const ping = document.querySelector("#ping");
@@ -320,6 +323,9 @@ function startRenderingLoop() {
     startButton.textContent = buttonTexts[testState.state];
     startButton.classList.toggle("disabled", testState.state === INITIALIZING);
     startButton.classList.toggle("active", testState.state === RUNNING);
+    document.body.classList.toggle("is-ready", testState.state === READY);
+    document.body.classList.toggle("is-running", testState.state === RUNNING);
+    document.body.classList.toggle("is-finished", testState.state === FINISHED);
 
     // Disable the server selector while test is running
     serverSelector.classList.toggle("disabled", testState.state === RUNNING);
@@ -372,20 +378,24 @@ function startRenderingLoop() {
 
     if (testState.testDataDirty) {
       // Set gauge rotations
-      downloadProgress.style = `--progress-rotation: ${
-        testState.testData.dlProgress * 180
-      }deg`;
-      uploadProgress.style = `--progress-rotation: ${
-        testState.testData.ulProgress * 180
-      }deg`;
-      downloadGauge.style = `--speed-rotation: ${mbpsToRotation(
+      const dlProgressDeg = testState.testData.dlProgress * 180;
+      const ulProgressDeg = testState.testData.ulProgress * 180;
+      const dlSpeedDeg = mbpsToRotation(
         testState.testData.dlStatus,
         testState.testData.testState === 1
-      )}deg`;
-      uploadGauge.style = `--speed-rotation: ${mbpsToRotation(
+      );
+      const ulSpeedDeg = mbpsToRotation(
         testState.testData.ulStatus,
         testState.testData.testState === 3
-      )}deg`;
+      );
+      downloadProgress.style = `--progress-rotation: ${dlProgressDeg}deg`;
+      uploadProgress.style = `--progress-rotation: ${ulProgressDeg}deg`;
+      downloadGauge.style = `--speed-rotation: ${dlSpeedDeg}deg`;
+      uploadGauge.style = `--speed-rotation: ${ulSpeedDeg}deg`;
+      downloadGaugeEl.style.setProperty("--progress-rotation", `${dlProgressDeg}deg`);
+      downloadGaugeEl.style.setProperty("--speed-rotation", `${dlSpeedDeg}deg`);
+      uploadGaugeEl.style.setProperty("--progress-rotation", `${ulProgressDeg}deg`);
+      uploadGaugeEl.style.setProperty("--speed-rotation", `${ulSpeedDeg}deg`);
 
       // Set numeric values
       downloadText.textContent = numberToText(testState.testData.dlStatus);
@@ -458,11 +468,28 @@ function mbpsToRotation(speed, oscillate) {
   return Math.max(Math.min(rotation, maxRotation), minRotation);
 }
 
+function formatScaleLabel(mbps) {
+  if (mbps >= 1000) return `${mbps / 1000}G`;
+  return String(mbps);
+}
+
 /**
- * Convert a number to a user friendly version
- * @param {string} value Speed, ping or jitter
- * @returns {string} A text version with proper decimals
+ * Draw tachometer scale labels around each gauge.
  */
+function buildGaugeScales() {
+  const marks = [0, 10, 50, 100, 500, 1000, 5000];
+  document.querySelectorAll(".gauge .gauge-scale").forEach((scale) => {
+    if (scale.dataset.ready === "1") return;
+    scale.dataset.ready = "1";
+    marks.forEach((mbps) => {
+      const tick = document.createElement("span");
+      tick.textContent = formatScaleLabel(mbps);
+      tick.style.setProperty("--a", `${mbpsToRotation(mbps, false)}deg`);
+      scale.appendChild(tick);
+    });
+  });
+}
+
 function numberToText(value) {
   if (!value) return "00";
   value = Number(value);

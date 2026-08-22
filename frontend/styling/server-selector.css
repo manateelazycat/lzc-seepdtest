@@ -1,9 +1,9 @@
-/* The server selector fake dropdown */
+/* Circuit / server HUD selector */
 
 .server-selector {
   position: relative;
-  width: 50rem;
-  margin: 0rem auto;
+  width: 52rem;
+  margin: 0 auto 0.4rem;
   display: none;
 
   &.active {
@@ -16,16 +16,24 @@
 
   & > .chosen {
     position: relative;
-    height: 8.8rem;
-
+    height: 7.4rem;
+    clip-path: polygon(1.2rem 0, 100% 0, 100% calc(100% - 1.2rem), calc(100% - 1.2rem) 100%, 0 100%, 0 1.2rem);
     border: 1px solid var(--server-selector-border-color);
-    border-radius: 0.8rem;
-    background-color: var(--server-selector-background-color);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 36%),
+      linear-gradient(180deg, #171b22, #0e1116);
     cursor: pointer;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 10px 24px rgba(0, 0, 0, 0.28);
 
     &:hover {
       border-color: var(--server-selector-hover-border-color);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 0 1px rgba(255, 176, 0, 0.18),
+        0 10px 24px rgba(0, 0, 0, 0.28);
     }
 
     & > div.chevron {
@@ -35,29 +43,32 @@
       width: 32px;
       height: 32px;
       right: 1.8rem;
-      top: 1rem;
+      top: 1.1rem;
+      filter: invert(0.85) sepia(0.2) saturate(0) brightness(1.2);
     }
 
     & > p {
       margin: 0;
       position: absolute;
-      left: 2.4rem;
-      top: 1.5rem;
-      font-size: 1.6rem;
-      font-weight: 400;
-      letter-spacing: -0.1rem;
-      color: var(--theme-green);
+      left: 2.2rem;
+      top: 1.1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--theme-amber);
     }
 
     & > h2 {
       position: absolute;
-      left: 2.4rem;
-      right: 2.4rem;
+      left: 2.2rem;
+      right: 5.2rem;
       bottom: 1rem;
 
-      font-size: 2.4rem;
+      font-family: "Orbitron", "Rajdhani", sans-serif;
+      font-size: 1.8rem;
       font-weight: 700;
-      letter-spacing: -0.2rem;
+      letter-spacing: 0.04em;
       color: var(--primary-text-color);
       text-align: left;
       text-transform: uppercase;
@@ -71,12 +82,14 @@
     }
   }
 
-  /* Special case for when we have only one server */
   &.single-server {
     & > .chosen {
       cursor: default;
       &:hover {
         border-color: var(--server-selector-border-color);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.06),
+          0 10px 24px rgba(0, 0, 0, 0.28);
       }
       & > div.chevron {
         display: none;
@@ -84,12 +97,12 @@
     }
   }
 
-  /* Overrides for when the test is running and the selector is disabled */
   &.disabled {
     pointer-events: none;
 
     & > .chosen {
       cursor: default;
+      opacity: 0.62;
       &:hover {
         border-color: var(--server-selector-border-color);
       }
@@ -102,18 +115,17 @@
     }
   }
 
-  /* Styling for the list of servers that pops out */
   & > ul.servers {
     position: absolute;
-    width: 50rem;
+    width: 52rem;
     max-height: 70vh;
     overflow-y: auto;
-    z-index: 1;
+    z-index: 4;
 
     border: 1px solid var(--server-selector-border-color);
-    border-radius: 0.8rem;
-    background-color: var(--server-selector-background-color);
+    background: var(--server-selector-background-color);
     list-style: none;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 
     transform: scaleY(0);
     transform-origin: top;
@@ -139,30 +151,31 @@
         display: block;
         padding: 0.7rem 2.4rem;
 
-        font-size: 2.4rem;
+        font-size: 1.8rem;
         font-weight: 700;
-        letter-spacing: -0.2rem;
-        color: var(--sprint-text-color);
+        letter-spacing: 0.04em;
+        color: var(--primary-text-color);
         text-transform: uppercase;
         text-decoration: none;
         text-align: left;
         cursor: pointer;
 
-        transition: background-color 0.2s;
+        transition: background-color 0.2s, color 0.2s;
 
         & span {
           font-weight: 400;
+          color: var(--secondary-text-color);
         }
         &:hover {
           background-color: var(--server-selector-hover-background-color);
+          color: var(--theme-amber);
         }
       }
     }
   }
 
-  /* Styling for the sponsor text under the dropdown */
   & > p.sponsor {
-    margin: 1rem 0 5rem 0;
+    margin: 0.8rem 0 1.6rem 0;
 
     & a {
       font-weight: 400;

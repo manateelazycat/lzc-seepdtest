@@ -1,36 +1,51 @@
 :root {
-  --theme-green: #5cf9fd;
-  --theme-pink: #d63bc6;
+  --theme-red: #ff2d2a;
+  --theme-red-deep: #8a1012;
+  --theme-amber: #ffb000;
+  --theme-cyan: #27f0ff;
+  --theme-cyan-dim: #0d6f78;
+  --theme-cream: #f3efe6;
+  --theme-green: var(--theme-cyan);
+  --theme-pink: var(--theme-red);
 
-  --background-backup-color: #0e0720;
-  --background-overlay-color: rgb(41 26 70 / 71%);
+  --background-backup-color: #07080b;
+  --background-overlay-color: transparent;
 
-  --primary-text-color: #ffffff;
-  --tagline-text-color: var(--theme-green);
-  --secondary-text-color: #898591;
-  --primary-text-disabled-color: #888888;
-  --secondary-text-disabled-color: #2e7d7f;
+  --primary-text-color: #f3efe6;
+  --tagline-text-color: var(--theme-amber);
+  --secondary-text-color: #8b909a;
+  --primary-text-disabled-color: #5c616a;
+  --secondary-text-disabled-color: #3d424a;
 
-  --button-text-color: #3e2f50;
-  --button-gradient-1-color-1: #f5f5f5;
-  --button-gradient-1-color-2: var(--theme-green);
-  --button-gradient-1-color-3: var(--theme-pink);
-  --button-shadow-color: #5cf9fd47;
-  --button-disabled-background-color: #a2a2a2;
+  --button-text-color: #fff8f2;
+  --button-gradient-1-color-1: #ff6a5c;
+  --button-gradient-1-color-2: #ff2d2a;
+  --button-gradient-1-color-3: #7a0c10;
+  --button-shadow-color: #ff2d2a55;
+  --button-disabled-background-color: #3a3e46;
 
-  --server-selector-border-color: #625b6b;
-  --server-selector-hover-border-color: var(--theme-green);
-  --server-selector-background-color: #251b32;
-  --server-selector-hover-background-color: var(--server-selector-border-color);
+  --server-selector-border-color: #3a404a;
+  --server-selector-hover-border-color: var(--theme-amber);
+  --server-selector-background-color: #12151b;
+  --server-selector-hover-background-color: #1c212b;
 
-  --gauge-background-color: #3e2f50;
-  --gauge-progress-color: #726c7a;
-  --gauge-pointer-green: #e2fbfc;
-  --gauge-pointer-pink: #d091ca;
+  --gauge-background-color: #1a1e26;
+  --gauge-progress-color: #2c323c;
+  --gauge-pointer-green: #d7fbff;
+  --gauge-pointer-pink: #ffd0c8;
 
-  --ping-and-jitter-primary-text-color: #f5f5f5;
-  --ping-and-jitter-secondary-text-color: #7b7b7b;
+  --ping-and-jitter-primary-text-color: var(--theme-amber);
+  --ping-and-jitter-secondary-text-color: #7a808a;
 
-  --popup-background-color: #251b32;
+  --popup-background-color: #12151b;
   --popup-shadow-color: #000000;
+
+  --metal-hi: #d5dae3;
+  --metal-mid: #6d727c;
+  --metal-lo: #1b1e24;
+  --carbon-0: #050608;
+  --carbon-1: #0b0d11;
+  --carbon-2: #141821;
+  --needle-download: #ff5a4e;
+  --needle-upload: #7af6ff;
 }

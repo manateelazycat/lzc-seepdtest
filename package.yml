@@ -1,6 +1,6 @@
 # 网络测速 - LPK V2 元数据
 package: cloud.lazycat.app.librespeed
-version: 6.4.6
+version: 6.4.8
 name: 网络测速
 description: 一个轻量级的网络速度测试工具，支持下载、上传、Ping、抖动测试，无需 Flash、Java 或 WebSocket
 author: Federico Dossena

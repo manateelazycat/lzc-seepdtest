@@ -1,8 +1,5 @@
 /**
- * Design by fromScratch Studio - 2022, 2023 (fromscratch.io)
- * Implementation in HTML/CSS/JS by Timendus - 2024 (https://github.com/Timendus)
- *
- * See https://github.com/librespeed/speedtest/issues/585
+ * Racing dashboard shell
  */
 
 @import url("colors.css");
@@ -12,8 +9,6 @@
 @import url("button.css");
 @import url("results.css");
 @import url("dialog.css");
-
-/* Setting up the basic structure */
 
 * {
   box-sizing: border-box;
@@ -28,11 +23,8 @@ body {
 }
 
 html {
+  color-scheme: dark;
   background-color: var(--background-backup-color);
-  background-image: url("../images/background.jpeg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
   font-size: 10px;
 
   @media screen and (max-width: 800px) {
@@ -41,61 +33,205 @@ html {
 }
 
 body {
-  font-family: "Inter", sans-serif;
-  background-color: var(--background-overlay-color);
+  position: relative;
+  overflow-x: hidden;
+  font-family: "Rajdhani", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: #08090c;
+  background-image:
+    radial-gradient(1100px 480px at 50% 120%, rgba(255, 45, 42, 0.18), transparent 58%),
+    radial-gradient(640px 260px at 8% -8%, rgba(39, 240, 255, 0.06), transparent 52%),
+    radial-gradient(640px 260px at 92% -8%, rgba(255, 176, 0, 0.05), transparent 52%),
+    repeating-linear-gradient(
+      45deg,
+      #0a0b0e 0 2px,
+      #12141a 2px 4px,
+      #0a0b0e 4px 6px,
+      #171a21 6px 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.28) 0 3px,
+      transparent 3px 8px
+    );
+  background-size: auto, auto, auto, 10px 10px, 10px 10px;
   color: var(--primary-text-color);
   display: flex;
   flex-direction: column;
 }
 
-/* Position the logo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 14%, transparent 86%, rgba(0, 0, 0, 0.55)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 18%, transparent 78%, rgba(0, 0, 0, 0.62));
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.045;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.7) 0,
+    rgba(255, 255, 255, 0.7) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+body.is-running::before {
+  animation: cockpit-rev 1.15s ease-in-out infinite;
+}
+
+@keyframes cockpit-rev {
+  0%,
+  100% {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 14%, transparent 86%, rgba(0, 0, 0, 0.55)),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 18%, transparent 78%, rgba(255, 45, 42, 0.08));
+  }
+  50% {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 14%, transparent 86%, rgba(0, 0, 0, 0.55)),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 18%, transparent 72%, rgba(255, 45, 42, 0.2));
+  }
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 2;
+}
 
 header {
-  position: relative;
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  padding: 4rem 7rem;
+  gap: 2rem;
+  padding: 2.2rem 4.5rem 1.2rem;
+  border-bottom: 1px solid rgba(213, 218, 227, 0.1);
+  background:
+    linear-gradient(180deg, rgba(210, 216, 224, 0.08), transparent 40%),
+    linear-gradient(180deg, #1c212b 0%, #101318 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 0 #ff2d2a;
+
+  & .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+  }
 
   & .logo-language-toggle {
     width: 153px;
     height: 18px;
     display: block;
     cursor: pointer;
+    filter: drop-shadow(0 0 10px rgba(255, 45, 42, 0.25));
 
     &:focus-visible {
-      outline: 2px solid var(--theme-green);
+      outline: 2px solid var(--theme-amber);
       outline-offset: 0.6rem;
     }
   }
 
+  & .led-cluster {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  & .led {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: #2a2e34;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      0 0 0 1px #0a0c10;
+  }
+
+  & .led-sys {
+    background: #27c46a;
+    box-shadow: 0 0 8px #27c46a;
+  }
+
+  & .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    font-family: "Orbitron", "Rajdhani", sans-serif;
+    letter-spacing: 0.28em;
+    font-size: 1.1rem;
+    color: var(--secondary-text-color);
+  }
+
+  & .hud-kicker {
+    color: var(--theme-amber);
+  }
+
   @media screen and (max-width: 800px) {
-    padding: 7rem 2rem;
+    padding: 2.4rem 2rem 1.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
     text-align: center;
   }
 }
 
-/* Position the source code link */
+body.is-ready .led-net,
+body.is-finished .led-net {
+  background: var(--theme-cyan);
+  box-shadow: 0 0 8px var(--theme-cyan);
+}
+
+body.is-running .led-run {
+  background: var(--theme-red);
+  box-shadow: 0 0 10px var(--theme-red);
+  animation: led-blink 0.55s steps(2, end) infinite;
+}
+
+body.is-finished .led-run {
+  background: var(--theme-amber);
+  box-shadow: 0 0 8px var(--theme-amber);
+}
+
+@keyframes led-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
 
 footer {
+  display: none;
   margin: auto auto 0 auto;
-  padding: 5rem;
+  padding: 2.4rem 2rem 3rem;
+  justify-content: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
 
-  & > p.source a {
-    font-size: 1.6rem;
+  & a {
+    font-size: 1.4rem;
     font-weight: 700;
-    letter-spacing: -0.1rem;
-    color: var(--theme-green);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--secondary-text-color);
+    text-decoration: none;
     text-underline-offset: 0.3rem;
-    transition: text-underline-offset 0.2s;
 
     &:hover {
-      color: var(--theme-pink);
-      text-underline-offset: 0.5rem;
+      color: var(--theme-amber);
     }
   }
 
   @media screen and (max-width: 800px) {
-    padding: 4rem;
+    padding: 2rem;
   }
 }

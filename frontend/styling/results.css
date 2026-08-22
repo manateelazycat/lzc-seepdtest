@@ -1,21 +1,30 @@
-/* Variables */
+/* Tachometer cluster */
 
 :root {
-  --gauge-width: 32rem;
-  --gauge-height: 22rem;
-  --progress-width: 0.6rem;
-  --speed-width: 3rem;
+  --gauge-width: 34rem;
+  --gauge-height: 24rem;
+  --progress-width: 0.7rem;
+  --speed-width: 2.2rem;
 }
-
-/* Layout for the gauges */
 
 .gauge-layout {
   display: flex;
   flex-direction: row;
-  align-items: start;
+  align-items: end;
   justify-content: center;
-  gap: 5rem;
-  margin: 5rem auto 3rem auto;
+  gap: 3.2rem;
+  margin: 1.2rem auto 1.6rem;
+  max-width: 118rem;
+  padding: 2.8rem 3.2rem 2.2rem;
+  background:
+    radial-gradient(80% 70% at 50% 0%, rgba(255, 255, 255, 0.05), transparent 46%),
+    linear-gradient(180deg, #171b22 0%, #0b0d11 72%, #08090c 100%);
+  border: 1px solid rgba(213, 218, 227, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -28px 48px rgba(0, 0, 0, 0.38),
+    0 18px 40px rgba(0, 0, 0, 0.32);
+  clip-path: polygon(2.4rem 0, calc(100% - 2.4rem) 0, 100% 2.4rem, 100% 100%, 0 100%, 0 2.4rem);
 
   @media screen and (max-width: 1100px) {
     display: grid;
@@ -24,43 +33,179 @@
       "ping jitter";
     justify-items: center;
     justify-content: center;
+    padding: 2rem 1.4rem 1.6rem;
+    clip-path: polygon(1.4rem 0, calc(100% - 1.4rem) 0, 100% 1.4rem, 100% 100%, 0 100%, 0 1.4rem);
 
-    --gauge-width: min(40vw, 32rem);
-    --gauge-height: min(28vw, 22rem);
-    --progress-width: min(1.2vw, 0.6rem);
-    --speed-width: min(4vw, 3rem);
+    --gauge-width: min(42vw, 34rem);
+    --gauge-height: min(30vw, 24rem);
+    --progress-width: min(1.2vw, 0.7rem);
+    --speed-width: min(3.2vw, 2.2rem);
   }
   @media screen and (max-width: 500px) {
-    gap: 5rem 2rem;
+    gap: 3.2rem 1.4rem;
   }
 }
-
-/* The download/upload speed gauges */
-
-/**
- * One thing I should really document here is the weird `transform: scale(1);`
- * and `position: fixed` in this code. This is a nasty little trick to allow the
- * gauge pointer to break out of the `overflow: hidden` of the .speed element.
- * We need the `overflow: hidden` to hide the arc that's rotating into view when
- * the value goes up. But we do want to see the full pointer, even when it's at
- * zero. This degrades fairly gracefully into showing half of the pointer when
- * browsers don't understand this.
- *
- * Trick taken from this article:
- * https://medium.com/@thomas.ryu/css-overriding-the-parents-overflow-hidden-90c75a0e7296
- */
 
 div.gauge {
   position: relative;
   transform: scale(1);
   width: var(--gauge-width);
   height: var(--gauge-height);
+  --progress-rotation: 0deg;
+  --speed-rotation: 0deg;
 
   &.download {
     grid-area: download;
+    --needle-color: var(--needle-download);
+    --arc-color: var(--theme-red);
   }
   &.upload {
     grid-area: upload;
+    --needle-color: var(--needle-upload);
+    --arc-color: var(--theme-cyan);
+  }
+
+  & > .gauge-ring,
+  & > .gauge-face,
+  & > .gauge-ticks,
+  & > .gauge-redline,
+  & > .gauge-glass,
+  & > .gauge-hub,
+  & > .needle,
+  & > .gauge-scale {
+    pointer-events: none;
+  }
+
+  & > .gauge-ring {
+    position: absolute;
+    top: -1.15rem;
+    left: -1.15rem;
+    width: calc(var(--gauge-width) + 2.3rem);
+    height: calc(var(--gauge-width) + 2.3rem);
+    border-radius: 50%;
+    background: conic-gradient(
+      from 210deg,
+      #1a1d22,
+      #d7dbe3,
+      #2c3036,
+      #8b919b,
+      #14171c,
+      #eceff4,
+      #24282f,
+      #9aa1ab,
+      #1a1d22
+    );
+    box-shadow:
+      0 1.4rem 2.8rem rgba(0, 0, 0, 0.5),
+      inset 0 0 0 0.15rem rgba(255, 255, 255, 0.16),
+      inset 0 -0.6rem 1.2rem rgba(0, 0, 0, 0.45);
+    clip-path: inset(0 0 50% 0);
+    z-index: 0;
+  }
+
+  & > .gauge-face {
+    position: absolute;
+    top: 0.15rem;
+    left: 0.15rem;
+    width: calc(var(--gauge-width) - 0.3rem);
+    height: calc(var(--gauge-width) - 0.3rem);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 42%, #1c212b 0 58%, #0a0c10 78%, #050608 100%);
+    box-shadow: inset 0 0 2.4rem rgba(0, 0, 0, 0.65);
+    clip-path: inset(0 0 50% 0);
+    z-index: 1;
+  }
+
+  & > .gauge-ticks {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--gauge-width);
+    height: var(--gauge-width);
+    border-radius: 50%;
+    background:
+      repeating-conic-gradient(
+        from 180deg,
+        rgba(243, 239, 230, 0.82) 0 0.45deg,
+        transparent 0.45deg 9deg
+      );
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(50% - 1.55rem),
+      #000 calc(50% - 1.55rem),
+      #000 calc(50% - 0.25rem),
+      transparent calc(50% - 0.25rem)
+    );
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(50% - 1.55rem),
+      #000 calc(50% - 1.55rem),
+      #000 calc(50% - 0.25rem),
+      transparent calc(50% - 0.25rem)
+    );
+    clip-path: inset(0 0 50% 0);
+    z-index: 2;
+    opacity: 0.75;
+  }
+
+  & > .gauge-redline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--gauge-width);
+    height: var(--gauge-width);
+    border-radius: 50%;
+    background: conic-gradient(
+      from 180deg,
+      transparent 0 148deg,
+      rgba(255, 45, 42, 0.95) 148deg 180deg,
+      transparent 180deg 360deg
+    );
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(50% - 1.7rem),
+      #000 calc(50% - 1.7rem),
+      #000 calc(50% - 0.15rem),
+      transparent calc(50% - 0.15rem)
+    );
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(50% - 1.7rem),
+      #000 calc(50% - 1.7rem),
+      #000 calc(50% - 0.15rem),
+      transparent calc(50% - 0.15rem)
+    );
+    clip-path: inset(0 0 50% 0);
+    z-index: 2;
+    opacity: 0.9;
+  }
+
+  & > .gauge-scale {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--gauge-width);
+    height: calc(var(--gauge-width) / 2);
+    z-index: 3;
+    overflow: visible;
+
+    & > span {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: rgba(243, 239, 230, 0.55);
+      transform-origin: 0 0;
+      white-space: nowrap;
+      transform: rotate(calc(var(--a) - 180deg))
+        translate(calc(var(--gauge-width) * 0.34))
+        translateY(-50%)
+        rotate(calc(180deg - var(--a)));
+    }
   }
 
   & > .progress,
@@ -71,6 +216,7 @@ div.gauge {
     width: var(--gauge-width);
     height: calc(var(--gauge-width) / 2);
     overflow: hidden;
+    z-index: 3;
 
     &:after,
     &:before {
@@ -108,27 +254,8 @@ div.gauge {
   }
 
   & > .speed {
-    &:before,
-    &:after {
-      transform: rotate(var(--speed-rotation));
-      transition: transform 0.2s ease;
-      transition-timing-function: cubic-bezier(0.56, 0.04, 0.59, 0.91);
-    }
     &:before {
-      position: fixed;
-      top: calc(var(--gauge-width) / 2 - var(--speed-width) / 3);
-      left: var(--progress-width);
-      width: 0;
-      height: 0;
-
-      border-top: calc(var(--speed-width) / 3) solid transparent;
-      border-bottom: calc(var(--speed-width) / 3) solid transparent;
-      border-right: calc(var(--speed-width) * 0.97) solid
-        var(--gauge-background-color);
-      z-index: 1;
-
-      transform-origin: calc(var(--gauge-width) / 2 - var(--progress-width))
-        calc(var(--speed-width) / 3);
+      display: none;
     }
     &:after {
       top: calc(var(--gauge-width) / 2);
@@ -140,39 +267,85 @@ div.gauge {
       border: var(--speed-width) solid var(--gauge-background-color);
       border-top: 0;
 
+      transform: rotate(var(--speed-rotation));
       transform-origin: top center;
+      transition: transform 0.2s ease;
+      transition-timing-function: cubic-bezier(0.56, 0.04, 0.59, 0.91);
     }
+  }
+
+  & > .needle {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--gauge-width) / 2);
+    width: calc(var(--gauge-width) / 2 - 1.1rem);
+    height: 0.34rem;
+    transform-origin: 0 50%;
+    transform: rotate(calc(var(--speed-rotation) - 180deg));
+    background: linear-gradient(
+      90deg,
+      #f3efe6 0 12%,
+      var(--needle-color) 42%,
+      #fff 100%
+    );
+    clip-path: polygon(0 32%, 86% 12%, 100% 50%, 86% 88%, 0 68%);
+    filter: drop-shadow(0 0 6px var(--needle-color));
+    transition: transform 0.2s cubic-bezier(0.56, 0.04, 0.59, 0.91);
+    z-index: 5;
+  }
+
+  & > .gauge-hub {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--gauge-width) / 2);
+    width: 1.9rem;
+    height: 1.9rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #f2f4f7, #6b717b 46%, #14171c 78%);
+    box-shadow:
+      0 0 0 0.28rem #101318,
+      0 0 0 0.34rem rgba(255, 255, 255, 0.16),
+      0 0.4rem 0.8rem rgba(0, 0, 0, 0.55);
+    z-index: 6;
+  }
+
+  & > .gauge-glass {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--gauge-width);
+    height: calc(var(--gauge-width) / 2);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.04) 28%,
+      transparent 46%
+    );
+    z-index: 7;
   }
 
   &.enabled {
     &.download {
       & > .progress:after {
-        border-color: var(--theme-pink);
+        border-color: var(--theme-red);
       }
-      & > .speed {
-        &:before {
-          border-right-color: var(--gauge-pointer-pink);
-        }
-        &:after {
-          border-color: var(--theme-pink);
-        }
+      & > .speed:after {
+        border-color: var(--theme-red);
       }
     }
     &.upload {
       & > .progress:after {
-        border-color: var(--theme-green);
+        border-color: var(--theme-cyan);
       }
-      & > .speed {
-        &:before {
-          border-right-color: var(--gauge-pointer-green);
-        }
-        &:after {
-          border-color: var(--theme-green);
-        }
+      & > .speed:after {
+        border-color: var(--theme-cyan);
       }
     }
     & > h1 > span {
       color: var(--primary-text-color);
+      text-shadow: 0 0 16px color-mix(in srgb, var(--arc-color) 45%, transparent);
     }
   }
 
@@ -181,32 +354,37 @@ div.gauge {
     display: block;
     position: absolute;
     width: 100%;
-    font-family: "Inter", sans-serif;
-    font-size: 2.1rem;
-    letter-spacing: -0.1rem;
+    font-family: "Rajdhani", "Inter", sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.18em;
     color: var(--secondary-text-color);
+    z-index: 8;
   }
   & > h1 {
-    bottom: calc(var(--gauge-height) - var(--gauge-width) / 2);
-    font-weight: 300;
+    bottom: calc(var(--gauge-height) - var(--gauge-width) / 2 + 0.2rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
 
     & > span {
-      font-size: 5.5rem;
-      font-weight: 200;
+      font-family: "Orbitron", sans-serif;
+      font-size: 5.2rem;
+      font-weight: 700;
       display: block;
       color: var(--secondary-text-color);
-      letter-spacing: -0.3rem;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
     }
   }
   & > h2 {
     bottom: 0;
+    font-family: "Orbitron", sans-serif;
     font-weight: 700;
     text-transform: uppercase;
   }
 
   @media screen and (max-width: 500px) {
     & > h1 {
-      font-size: 3vw;
+      font-size: 2.6vw;
 
       & > span {
         font-size: 8vw;
@@ -214,31 +392,57 @@ div.gauge {
     }
 
     & > h2 {
-      font-size: 3vw;
+      font-size: 2.8vw;
     }
   }
 }
-
-/* Styling for Ping and Jitter */
 
 .ping,
 .jitter {
   grid-area: jitter;
   display: flex;
-  align-items: end;
-  height: calc(var(--gauge-width) / 2);
-  width: 13rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: auto;
+  min-height: 8.4rem;
+  width: 15rem;
+  padding: 1.2rem 1.4rem 1.1rem;
+  margin-bottom: 1.6rem;
 
-  font-size: 2.1rem;
-  letter-spacing: -0.1rem;
-  font-weight: 300;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
   color: var(--ping-and-jitter-secondary-text-color);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
+    linear-gradient(180deg, #161a21, #0c0e12);
+  border: 1px solid #2c323c;
+  clip-path: polygon(0.8rem 0, 100% 0, 100% calc(100% - 0.8rem), calc(100% - 0.8rem) 100%, 0 100%, 0 0.8rem);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 20px rgba(0, 0, 0, 0.28);
 
   & > .label {
+    font-family: "Orbitron", sans-serif;
+    font-size: 1.1rem;
     font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
   }
-  & > .value {
+  & > .readout {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  & > .readout > .value {
+    font-family: "Orbitron", sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     color: var(--ping-and-jitter-primary-text-color);
+    text-shadow: 0 0 12px rgba(255, 176, 0, 0.28);
   }
 
   &.hidden {
@@ -246,12 +450,15 @@ div.gauge {
   }
 
   @media screen and (max-width: 1100px) {
-    width: 100%;
+    width: min(40vw, 18rem);
     height: auto;
+    align-items: center;
     justify-content: center !important;
+    text-align: center;
   }
   @media screen and (max-width: 500px) {
-    font-size: 1.8rem;
+    font-size: 1.4rem;
+    width: 100%;
   }
 }
 .ping {

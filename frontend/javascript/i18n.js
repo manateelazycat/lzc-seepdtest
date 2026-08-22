@@ -79,6 +79,7 @@
       'try-modern': 'Try the modern design',
       'stability-test': 'Stability Test',
       'source-code': 'Source code',
+      'hud-telemetry': 'TELEMETRY',
     },
     zh: {
       'title': 'LibreSpeed - 网速测试',
@@ -140,6 +141,7 @@
       'try-modern': '尝试现代设计',
       'stability-test': '稳定性测试',
       'source-code': '源代码',
+      'hud-telemetry': '遥测',
     },
   };
 

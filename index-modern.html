@@ -9,7 +9,7 @@
   <link rel="shortcut icon" href="frontend/images/favicon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="images/icon-192.png" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#07080b" />
   <script type="text/javascript" src="speedtest.js"></script>
   <script type="text/javascript">
     // Set this to a different URL to load the server list from another location.
@@ -23,10 +23,22 @@
 
 <body>
   <header>
-    <img class="logo-language-toggle" id="logo-language-toggle" src="frontend/images/logo.svg" alt="LibreSpeed" role="button" tabindex="0" aria-label="Switch language" />
+    <div class="brand-lockup">
+      <img class="logo-language-toggle" id="logo-language-toggle" src="frontend/images/logo.svg" alt="LibreSpeed" role="button" tabindex="0" aria-label="Switch language" />
+      <div class="led-cluster" aria-hidden="true">
+        <span class="led led-sys"></span>
+        <span class="led led-net"></span>
+        <span class="led led-run"></span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="hud-kicker">HUD</span>
+      <span data-i18n="hud-telemetry">TELEMETRY</span>
+    </div>
   </header>
   <main>
     <h1 data-i18n="h1-title">Free and Open Source Speedtest.</h1>
+    <p class="tagline">No Flash, No Java, No Websockets, No Bullsh*t</p>
 
     <div class="server-selector">
       <div class="chosen">
@@ -40,42 +52,63 @@
       <p class="sponsor" id="sponsor">&nbsp;</p>
     </div>
 
+    <div class="gauge-layout">
+      <div class="ping hidden">
+        <span class="label" data-i18n="ping-label">Ping</span>
+        <span class="readout"><span class="value" id="ping">00</span><span data-i18n="unit-ms">ms</span></span>
+      </div>
+
+      <div class="gauge download" id="download-gauge">
+        <div class="gauge-ring"></div>
+        <div class="gauge-face"></div>
+        <div class="gauge-ticks"></div>
+        <div class="gauge-redline"></div>
+        <div class="gauge-scale"></div>
+        <div class="progress"></div>
+        <div class="speed"></div>
+        <div class="needle"></div>
+        <div class="gauge-hub"></div>
+        <div class="gauge-glass"></div>
+        <h1><span id="download-speed">00</span> Mbps</h1>
+        <h2 data-i18n="download-label">Download</h2>
+      </div>
+
+      <div class="gauge upload" id="upload-gauge">
+        <div class="gauge-ring"></div>
+        <div class="gauge-face"></div>
+        <div class="gauge-ticks"></div>
+        <div class="gauge-redline"></div>
+        <div class="gauge-scale"></div>
+        <div class="progress"></div>
+        <div class="speed"></div>
+        <div class="needle"></div>
+        <div class="gauge-hub"></div>
+        <div class="gauge-glass"></div>
+        <h1><span id="upload-speed">00</span> Mbps</h1>
+        <h2 data-i18n="upload-label">Upload</h2>
+      </div>
+
+      <div class="jitter hidden">
+        <span class="label" data-i18n="jitter-label">Jitter</span>
+        <span class="readout"><span class="value" id="jitter">00</span><span data-i18n="unit-ms">ms</span></span>
+      </div>
+    </div>
+
     <p id="privacy-warning" class="hidden" data-i18n="privacy-warning">
       by clicking the start button you agree to our privacy policy<br />
       <a href="#" id="choose-privacy" data-i18n="choose-privacy">or choose your privacy options</a>
     </p>
     <button class="disabled" id="start-button"></button>
 
-    <div class="gauge-layout">
-      <div class="ping hidden">
-        <span class="label" data-i18n="ping-label">Ping</span>:&nbsp;
-        <span class="value" id="ping">00</span><span data-i18n="unit-ms">ms</span>
-      </div>
-
-      <div class="gauge download" id="download-gauge">
-        <div class="progress"></div>
-        <div class="speed"></div>
-        <h1><span id="download-speed">00</span> Mbps</h1>
-        <h2 data-i18n="download-label">Download</h2>
-      </div>
-
-      <div class="gauge upload" id="upload-gauge">
-        <div class="progress"></div>
-        <div class="speed"></div>
-        <h1><span id="upload-speed">00</span> Mbps</h1>
-        <h2 data-i18n="upload-label">Upload</h2>
-      </div>
-
-      <div class="jitter hidden">
-        <span class="label" data-i18n="jitter-label">Jitter</span>:&nbsp;
-        <span class="value" id="jitter">00</span><span data-i18n="unit-ms">ms</span>
-      </div>
-    </div>
-
     <button class="small inverted hidden" id="share-results" data-i18n="share-results">
       Share results
     </button>
   </main>
+
+  <footer>
+    <a href="stability.html" data-i18n="stability-test">Stability Test</a>
+    <a href="https://github.com/librespeed/speedtest" data-i18n="source-code">Source code</a>
+  </footer>
 
   <dialog id="share">
     <div class="close-dialog">
