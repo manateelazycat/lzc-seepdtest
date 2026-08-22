@@ -15,13 +15,13 @@
 # 指定版本号
 ./scripts/build-and-push.sh 6.5.0
 
-# 单架构模式（更快，用于调试）
-./scripts/build-and-push.sh 6.5.0 --single
+# 镜像固定构建为 linux/amd64
+./scripts/build-and-push.sh 6.5.0
 ```
 
 脚本自动完成：
 - ✅ 更新所有文件中的版本号（package.json, package.yml, lzc-build.yml, lzc-manifest.yml, scripts/build-and-push.sh）
-- ✅ 构建 Docker 镜像（多架构 amd64 + arm64，或单架构）
+- ✅ 构建 Docker 镜像（仅 linux/amd64）
 - ✅ 推送镜像到 `registry.lazycat.cloud/lnks/librespeed:<version>`
 - ✅ docker push 自动重试（最多 5 次，解决 registry 临时 "blob upload unknown" 错误）
 - ✅ 构建 LPK 包到 `release/` 目录
@@ -60,13 +60,9 @@ lzc-cli appstore publish release/cloud.lazycat.app.librespeed-speedtest-v<versio
 
 这是 registry 的临时问题，脚本已内置自动重试（最多 5 次）。如果仍然失败，等待几分钟后重新运行脚本即可。
 
-### 多架构构建太慢
+### 镜像架构
 
-多架构构建需要 QEMU 模拟 arm64，耗时较长。使用 `--single` 参数只构建当前架构，速度更快：
-
-```bash
-./scripts/build-and-push.sh 6.5.0 --single
-```
+为避免 QEMU 模拟和额外构建时间，发布脚本固定只构建并推送 `linux/amd64` 镜像，不再执行 arm64 或多架构构建。
 
 ### 需要先登录 registry
 

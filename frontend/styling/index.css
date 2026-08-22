@@ -51,7 +51,23 @@ body {
 /* Position the logo */
 
 header {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
   padding: 4rem 7rem;
+
+  & .logo-language-toggle {
+    width: 153px;
+    height: 18px;
+    display: block;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--theme-green);
+      outline-offset: 0.6rem;
+    }
+  }
 
   @media screen and (max-width: 800px) {
     padding: 7rem 2rem;

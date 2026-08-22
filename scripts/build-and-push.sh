@@ -5,11 +5,11 @@
 # 用法:
 #   ./scripts/build-and-push.sh                 # 使用 package.json 中的版本
 #   ./scripts/build-and-push.sh 6.5.0           # 指定版本号
-#   ./scripts/build-and-push.sh 6.5.0 --single  # 仅构建当前架构（更快，用于调试）
+#   ./scripts/build-and-push.sh 6.5.0           # 仅构建 linux/amd64
 #
 # 特性:
 #   - docker push 自动重试（最多 5 次，解决 registry 临时错误）
-#   - 多架构构建 (amd64 + arm64) 或单架构
+#   - 仅构建 linux/amd64（懒猫微服当前部署架构）
 #   - 自动更新所有版本号文件
 #   - 自动构建 LPK 包
 # ============================================================
@@ -39,18 +39,14 @@ warn()  { echo -e "${YELLOW}[WARN]${NC} $1"; }
 err()   { echo -e "${RED}[ERROR]${NC} $1"; }
 
 # ---------- 解析参数 ----------
-VERSION="6.4.1"
-SINGLE_PLATFORM=false
+VERSION="6.4.6"
 
 for arg in "$@"; do
   case "$arg" in
-    --single|--single-platform)
-      SINGLE_PLATFORM=true
-      ;;
     --help|-h)
-      echo "用法: $0 [版本号] [--single]"
+      echo "用法: $0 [版本号]"
       echo "  版本号        默认为 package.json 中的版本"
-      echo "  --single      仅构建当前架构（默认多架构）"
+      echo "  镜像架构      固定为 linux/amd64"
       exit 0
       ;;
     *)
@@ -75,11 +71,7 @@ echo "=============================================="
 echo "  LibreSpeed 构建 & 推送"
 echo "  版本: ${VERSION}"
 echo "  镜像: ${FULL_IMAGE_TAG}"
-if $SINGLE_PLATFORM; then
-  echo "  架构: $(uname -m) (单架构)"
-else
-  echo "  架构: linux/amd64, linux/arm64 (多架构)"
-fi
+echo "  架构: linux/amd64"
 echo "=============================================="
 echo ""
 
@@ -139,28 +131,17 @@ info "步骤 2/5: 构建 Docker 镜像"
 echo "───────────────────────────────────────────────"
 
 BUILD_START=$(date +%s)
-if $SINGLE_PLATFORM; then
-  docker buildx build \
-    --platform "linux/$(uname -m)" \
-    --tag "${FULL_IMAGE_TAG}" \
-    --file Dockerfile \
-    --load \
-    . 2>&1 | tail -5
-else
-  # 多架构构建直接推送（--push），不加载到本地
-  docker buildx build \
-    --platform "linux/amd64,linux/arm64" \
-    --tag "${FULL_IMAGE_TAG}" \
-    --file Dockerfile \
-    --push \
-    . 2>&1 | tail -5
-fi
+docker buildx build \
+  --platform linux/amd64 \
+  --tag "${FULL_IMAGE_TAG}" \
+  --file Dockerfile \
+  --load \
+  . 2>&1 | tail -5
 BUILD_END=$(date +%s)
 ok "镜像构建完成 (耗时 $((BUILD_END - BUILD_START)) 秒)"
 echo ""
 
-# 单架构构建后需要手动推送
-if $SINGLE_PLATFORM; then
+# 构建后推送镜像
   echo "───────────────────────────────────────────────"
   info "步骤 3/5: 推送镜像（带重试）"
   echo "───────────────────────────────────────────────"
@@ -190,13 +171,6 @@ if $SINGLE_PLATFORM; then
     err "镜像推送失败，已重试 ${MAX_RETRIES} 次"
     exit 1
   fi
-else
-  # 多架构构建时 buildx build --push 已经推送了
-  echo "───────────────────────────────────────────────"
-  info "步骤 3/5: 推送镜像（多架构构建时已自动推送）"
-  echo "───────────────────────────────────────────────"
-  ok "镜像已通过 buildx 推送"
-fi
 echo ""
 
 # ---------- 验证推送 ----------

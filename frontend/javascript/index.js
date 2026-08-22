@@ -306,18 +306,17 @@ function startRenderingLoop() {
   const copyLink = document.querySelector("#copy-link");
   const resultsImage = document.querySelector("#results");
 
-  const buttonTexts = {
-    [INITIALIZING]: __("btn-loading"),
-    [READY]: __("btn-start"),
-    [RUNNING]: __("btn-abort"),
-    [FINISHED]: __("btn-restart"),
-  };
-
   // Show copy link button only if navigator.clipboard is available
   copyLink.classList.toggle("hidden", !navigator.clipboard);
 
   function renderUI() {
     // Make the main button reflect the current state
+    const buttonTexts = {
+      [INITIALIZING]: __("btn-loading"),
+      [READY]: __("btn-start"),
+      [RUNNING]: __("btn-abort"),
+      [FINISHED]: __("btn-restart"),
+    };
     startButton.textContent = buttonTexts[testState.state];
     startButton.classList.toggle("disabled", testState.state === INITIALIZING);
     startButton.classList.toggle("active", testState.state === RUNNING);

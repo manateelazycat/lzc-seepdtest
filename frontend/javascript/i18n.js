@@ -7,8 +7,15 @@
 (function () {
   'use strict';
 
-  // 检测浏览器语言
-  const lang = (navigator.language || navigator.userLanguage || 'en').startsWith('zh') ? 'zh' : 'en';
+  // 优先使用用户主动选择的语言，否则检测浏览器语言
+  const browserLang = (navigator.language || navigator.userLanguage || 'en').startsWith('zh') ? 'zh' : 'en';
+  let lang = browserLang;
+  try {
+    const savedLang = window.localStorage.getItem('librespeed-language');
+    if (savedLang === 'zh' || savedLang === 'en') lang = savedLang;
+  } catch (error) {
+    // localStorage may be unavailable in private or restricted browsing modes
+  }
 
   // 翻译字典
   const translations = {
@@ -137,7 +144,7 @@
   };
 
   // 当前语言包
-  const langPack = translations[lang] || translations.en;
+  let langPack = translations[lang] || translations.en;
 
   /**
    * 翻译函数 - 用于 JS 动态文本
@@ -155,6 +162,22 @@
    */
   window.__lang = function () {
     return lang;
+  };
+
+  /**
+   * 切换界面语言并刷新当前页面文案
+   * @param {string} nextLang - 'zh' 或 'en'
+   */
+  window.__setLang = function (nextLang) {
+    if (nextLang !== 'zh' && nextLang !== 'en') return;
+    lang = nextLang;
+    langPack = translations[lang];
+    try {
+      window.localStorage.setItem('librespeed-language', lang);
+    } catch (error) {
+      // Continue without persistence if storage is unavailable
+    }
+    translateDOM();
   };
 
   /**
@@ -216,6 +239,37 @@
 
     // 处理 <html lang>
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+    // 更新 logo 的语言切换提示
+    const logoLanguageToggle = document.querySelector('#logo-language-toggle');
+    if (logoLanguageToggle) {
+      logoLanguageToggle.setAttribute('aria-label', lang === 'zh' ? '切换到英文' : 'Switch to Chinese');
+      logoLanguageToggle.title = lang === 'zh' ? '切换到英文' : 'Switch to Chinese';
+    }
+  }
+
+  function toggleLanguage() {
+    window.__setLang(lang === 'zh' ? 'en' : 'zh');
+  }
+
+  function bindLogoLanguageToggle() {
+    const logoLanguageToggle = document.querySelector('#logo-language-toggle');
+    if (!logoLanguageToggle || logoLanguageToggle.dataset.languageBound === 'true') return;
+
+    logoLanguageToggle.dataset.languageBound = 'true';
+    logoLanguageToggle.addEventListener('click', toggleLanguage);
+    logoLanguageToggle.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleLanguage();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindLogoLanguageToggle);
+  } else {
+    bindLogoLanguageToggle();
   }
 
   // 导出以便在动态创建元素时使用
