@@ -22,7 +22,7 @@ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 # ---------- 配置 ----------
 REGISTRY="registry.lazycat.cloud"
 REGISTRY_USER="lnks"
-IMAGE_NAME="librespeed-speedtest"
+IMAGE_NAME="librespeed"
 MAX_RETRIES=5
 RETRY_DELAY=3
 
@@ -39,7 +39,7 @@ warn()  { echo -e "${YELLOW}[WARN]${NC} $1"; }
 err()   { echo -e "${RED}[ERROR]${NC} $1"; }
 
 # ---------- 解析参数 ----------
-VERSION=""
+VERSION="6.4.0"
 SINGLE_PLATFORM=false
 
 for arg in "$@"; do

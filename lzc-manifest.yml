@@ -1,5 +1,5 @@
 usage: |
-  # LibreSpeed 网速测试工具
+  # 网络测速
 
   LibreSpeed 是一个轻量级的网络速度测试工具，基于 PHP + JavaScript 实现。
 
@@ -27,7 +27,7 @@ usage: |
 
 application:
   # 镜像地址 - 构建脚本 build-and-push.sh 会自动构建并推送该镜像
-  image: registry.lazycat.cloud/lnks/librespeed-speedtest:6.4.0
+  image: registry.lazycat.cloud/lnks/librespeed:6.4.0
   subdomain: speedtest
   multi_instance: true
   environment:

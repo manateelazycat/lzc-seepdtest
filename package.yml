@@ -1,7 +1,7 @@
-# LibreSpeed 网速测试工具 - LPK V2 元数据
-package: cloud.lazycat.app.librespeed-speedtest
+# 网络测速 - LPK V2 元数据
+package: cloud.lazycat.app.librespeed
 version: 6.4.0
-name: LibreSpeed 网速测试
+name: 网络测速
 description: 一个轻量级的网络速度测试工具，支持下载、上传、Ping、抖动测试，无需 Flash、Java 或 WebSocket
 author: Federico Dossena
 license: LGPL-3.0-or-later
@@ -10,7 +10,7 @@ admin_only: false
 
 locales:
   zh-CN:
-    name: LibreSpeed 网速测试
+    name: 网络测速
     description: 一个轻量级的网络速度测试工具，支持下载、上传、Ping、抖动测试。基于 LibreSpeed 开源项目，无需 Flash、Java 或 WebSocket，兼容所有现代浏览器。
   en-US:
     name: LibreSpeed Test

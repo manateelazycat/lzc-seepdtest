@@ -74,8 +74,8 @@
       'source-code': 'Source code',
     },
     zh: {
-      'title': 'LibreSpeed - 免费开源速度测试',
-      'h1-title': '免费开源速度测试',
+      'title': 'LibreSpeed - 网速测试',
+      'h1-title': '网速测试',
       'alt-select': '选择...',
       'current-server': '当前服务器',
       'searching-server': '正在搜索最近的服务器...',
