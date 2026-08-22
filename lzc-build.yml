@@ -1,0 +1,6 @@
+# LibreSpeed 网速测试 - LPK 构建配置
+manifest: ./lzc-manifest.yml
+pkgout: ./release
+icon: ./.logo/icon_huge.png
+envs:
+  - LPK_VERSION=6.4.0

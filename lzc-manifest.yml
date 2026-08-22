@@ -1,0 +1,38 @@
+usage: |
+  # LibreSpeed 网速测试工具
+
+  LibreSpeed 是一个轻量级的网络速度测试工具，基于 PHP + JavaScript 实现。
+
+  ## 🚀 快速开始
+  访问应用后，点击 **Start** 按钮即可开始测速。
+
+  ## ⚙️ 环境变量配置
+  | 变量 | 说明 | 默认值 |
+  |------|------|--------|
+  | TITLE | 页面标题 | LibreSpeed |
+  | TAGLINE | 副标题 | No Flash, No Java... |
+  | MODE | 运行模式 (standalone/frontend/backend/dual) | standalone |
+  | TELEMETRY | 启用统计 (true/false) | false |
+  | PASSWORD | 统计页密码 | password |
+  | DB_TYPE | 数据库类型 (sqlite/mysql/postgresql) | sqlite |
+  | USE_NEW_DESIGN | 使用新版设计 (true/false) | true |
+
+  ## 📊 统计数据
+  如需启用测速结果统计，请设置 `TELEMETRY=true`，并可选配置数据库。
+  统计页面位于 `{你的地址}/results/stats.php`，密码为 `PASSWORD` 的值。
+
+  ## 🔗 相关链接
+  - [GitHub 项目](https://github.com/librespeed/speedtest)
+  - [Docker 文档](https://github.com/librespeed/speedtest/blob/master/doc_docker.md)
+
+application:
+  # 镜像地址 - 构建脚本 build-and-push.sh 会自动构建并推送该镜像
+  image: registry.lazycat.cloud/lnks/librespeed-speedtest:6.4.0
+  subdomain: speedtest
+  multi_instance: true
+  environment:
+    WEBPORT: "8080"
+    MODE: "standalone"
+    USE_NEW_DESIGN: "true"
+  routes:
+    - /=exec://8080,/entrypoint.sh

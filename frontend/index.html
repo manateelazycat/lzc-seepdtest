@@ -12,9 +12,10 @@
     />
     <link rel="shortcut icon" href="images/favicon.svg" />
     <script type="text/javascript" src="speedtest.js"></script>
+    <script type="text/javascript" src="javascript/i18n.js"></script>
     <script type="text/javascript" src="javascript/index.js"></script>
     <link rel="stylesheet" type="text/css" href="styling/index.css" />
-    <title>LibreSpeed - Free and Open Source Speedtest</title>
+    <title data-i18n="title">LibreSpeed - Free and Open Source Speedtest</title>
   </head>
 
   <body>
@@ -22,131 +23,124 @@
       <img src="images/logo.svg" alt="LibreSpeed" />
     </header>
     <main>
-      <h1>Free and Open Source Speedtest.</h1>
-      <p class="tagline">No Flash, No Java, No Websockets, No Bullsh*t</p>
+      <h1 data-i18n="h1-title">Free and Open Source Speedtest.</h1>
 
       <div class="server-selector">
         <div class="chosen">
           <div class="chevron">
-            <img src="images/chevron.svg" alt="select..." />
+            <img src="images/chevron.svg" alt="select..." data-i18n="alt-select" />
           </div>
-          <p>current server</p>
-          <h2 id="selected-server">searching nearest server...</h2>
+          <p data-i18n="current-server">current server</p>
+          <h2 id="selected-server" data-i18n="searching-server">searching nearest server...</h2>
         </div>
         <ul class="servers"></ul>
         <p class="sponsor" id="sponsor">&nbsp;</p>
       </div>
 
-      <p id="privacy-warning" class="hidden">
+      <p id="privacy-warning" class="hidden" data-i18n="privacy-warning">
         by clicking the start button you agree to our privacy policy<br />
-        <a href="#" id="choose-privacy">or choose your privacy options</a>
+        <a href="#" id="choose-privacy" data-i18n="choose-privacy">or choose your privacy options</a>
       </p>
       <button class="disabled" id="start-button"></button>
 
       <div class="gauge-layout">
         <div class="ping hidden">
-          <span class="label">Ping</span>:&nbsp;
-          <span class="value" id="ping">00</span>ms
+          <span class="label" data-i18n="ping-label">Ping</span>:&nbsp;
+          <span class="value" id="ping">00</span><span data-i18n="unit-ms">ms</span>
         </div>
 
         <div class="gauge download" id="download-gauge">
           <div class="progress"></div>
           <div class="speed"></div>
           <h1><span id="download-speed">00</span> Mbps</h1>
-          <h2>Download</h2>
+          <h2 data-i18n="download-label">Download</h2>
         </div>
 
         <div class="gauge upload" id="upload-gauge">
           <div class="progress"></div>
           <div class="speed"></div>
           <h1><span id="upload-speed">00</span> Mbps</h1>
-          <h2>Upload</h2>
+          <h2 data-i18n="upload-label">Upload</h2>
         </div>
 
         <div class="jitter hidden">
-          <span class="label">Jitter</span>:&nbsp;
-          <span class="value" id="jitter">00</span>ms
+          <span class="label" data-i18n="jitter-label">Jitter</span>:&nbsp;
+          <span class="value" id="jitter">00</span><span data-i18n="unit-ms">ms</span>
         </div>
       </div>
 
-      <button class="small inverted hidden" id="share-results">
+      <button class="small inverted hidden" id="share-results" data-i18n="share-results">
         Share results
       </button>
     </main>
-    <footer>
-      <p class="source">
-        <a href="stability.html">stability test</a> |
-        <a href="https://github.com/librespeed/speedtest">source code</a>
-      </p>
-    </footer>
 
     <dialog id="share">
       <div class="close-dialog">
-        <img src="images/close-button.svg" alt="Close" />
+        <img src="images/close-button.svg" alt="Close" data-i18n="alt-close" />
       </div>
-      <img id="results" src="" alt="Test results in graphical form" />
-      <button id="copy-link">Copy link</button>
+      <img id="results" src="" alt="Test results in graphical form" data-i18n="alt-results" />
+      <button id="copy-link" data-i18n="copy-link">Copy link</button>
     </dialog>
 
     <dialog id="privacy">
       <div class="close-dialog">
-        <img src="images/close-button.svg" alt="Close" />
+        <img src="images/close-button.svg" alt="Close" data-i18n="alt-close" />
       </div>
       <section>
-        <h1>Privacy Policy</h1>
-        <p>
+        <h1 data-i18n="privacy-title">Privacy Policy</h1>
+        <p data-i18n="privacy-intro">
           This HTML5 speed test server is configured with telemetry enabled.
         </p>
 
-        <h2>What data we collect</h2>
-        <p>
+        <h2 data-i18n="privacy-what-header">What data we collect</h2>
+        <p data-i18n="privacy-what-desc">
           At the end of the test, the following data is collected and stored:
         </p>
 
         <ul>
-          <li>Test ID</li>
-          <li>Time of testing</li>
-          <li>Test results (download and upload speed, ping and jitter)</li>
-          <li>IP address</li>
-          <li>ISP information</li>
-          <li>Approximate location (inferred from IP address, not GPS)</li>
-          <li>User agent and browser locale</li>
-          <li>Test log (contains no personal information)</li>
+          <li data-i18n="privacy-item-testid">Test ID</li>
+          <li data-i18n="privacy-item-time">Time of testing</li>
+          <li data-i18n="privacy-item-results">Test results (download and upload speed, ping and jitter)</li>
+          <li data-i18n="privacy-item-ip">IP address</li>
+          <li data-i18n="privacy-item-isp">ISP information</li>
+          <li data-i18n="privacy-item-location">Approximate location (inferred from IP address, not GPS)</li>
+          <li data-i18n="privacy-item-ua">User agent and browser locale</li>
+          <li data-i18n="privacy-item-log">Test log (contains no personal information)</li>
         </ul>
 
-        <h2>How we use the data</h2>
-        <p>Data collected through this service is used to:</p>
+        <h2 data-i18n="privacy-how-header">How we use the data</h2>
+        <p data-i18n="privacy-how-desc">Data collected through this service is used to:</p>
 
         <ul>
-          <li>
+          <li data-i18n="privacy-how-item1">
             Allow sharing of test results (sharable image for forums, etc.)
           </li>
-          <li>
+          <li data-i18n="privacy-how-item2">
             To improve the service offered to you (for instance, to detect
             problems on our side)
           </li>
         </ul>
 
-        <p>No personal information is disclosed to third parties.</p>
+        <p data-i18n="privacy-nodisclose">No personal information is disclosed to third parties.</p>
 
-        <h2>Your consent</h2>
-        <p>
+        <h2 data-i18n="privacy-consent-header">Your consent</h2>
+        <p data-i18n="privacy-consent-desc">
           By starting the test, you consent to the terms of this privacy policy.
         </p>
 
-        <h2>Data removal</h2>
-        <p>
+        <h2 data-i18n="privacy-removal-header">Data removal</h2>
+        <p data-i18n="privacy-removal-desc">
           If you want to have your information deleted, you need to provide
           either the ID of the test or your IP address. This is the only way to
           identify your data, without this information we won't be able to
           comply with your request.
         </p>
         <p>
-          Contact this email address for all deletion requests:
-          <a href="mailto:PUT@YOUR_EMAIL.HERE">TO BE FILLED BY DEVELOPER</a>.
+          <span data-i18n="privacy-contact">Contact this email address for all deletion requests:</span>
+          <a href="mailto:PUT@YOUR_EMAIL.HERE" data-i18n="privacy-developer">TO BE FILLED BY DEVELOPER</a>.
         </p>
       </section>
-      <button id="close-privacy">Close</button>
+      <button id="close-privacy" data-i18n="close-privacy">Close</button>
     </dialog>
   </body>
 </html>

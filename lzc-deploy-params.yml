@@ -1,0 +1,77 @@
+params:
+  - id: TITLE
+    type: string
+    name: 页面标题
+    description: 浏览器标签页和页面顶部显示的标题
+    optional: true
+    default_value: "LibreSpeed"
+  - id: TAGLINE
+    type: string
+    name: 副标题
+    description: 新版设计下页面顶部的副标题文字
+    optional: true
+    default_value: "No Flash, No Java, No Websockets, No Bullsh*t"
+  - id: MODE
+    type: string
+    name: 运行模式
+    description: "运行模式: standalone（完整模式）、frontend（仅前端）、backend（仅后端）、dual（前端+后端分离）"
+    optional: true
+    default_value: "standalone"
+  - id: USE_NEW_DESIGN
+    type: bool
+    name: 使用新版设计
+    description: 启用新版现代化 UI 设计
+    optional: true
+    default_value: "true"
+  - id: TELEMETRY
+    type: bool
+    name: 启用统计
+    description: 启用测速结果统计（需要数据库）
+    optional: true
+    default_value: "false"
+  - id: PASSWORD
+    type: secret
+    name: 统计密码
+    description: 查看测速统计页面所需的密码
+    optional: true
+    default_value: "password"
+
+locales:
+  zh-CN:
+    TITLE:
+      name: 页面标题
+      description: 浏览器标签页和页面顶部显示的标题
+    TAGLINE:
+      name: 副标题
+      description: 新版设计下页面顶部的副标题文字
+    MODE:
+      name: 运行模式
+      description: "运行模式: standalone（完整模式）、frontend（仅前端）、backend（仅后端）、dual（前端+后端分离）"
+    USE_NEW_DESIGN:
+      name: 使用新版设计
+      description: 启用新版现代化 UI 设计
+    TELEMETRY:
+      name: 启用统计
+      description: 启用测速结果统计（需要数据库）
+    PASSWORD:
+      name: 统计密码
+      description: 查看测速统计页面所需的密码
+  en-US:
+    TITLE:
+      name: Page Title
+      description: Title shown in browser tab and page header
+    TAGLINE:
+      name: Tagline
+      description: Subtitle text below the title in modern design
+    MODE:
+      name: Mode
+      description: "Operation mode: standalone, frontend, backend, dual"
+    USE_NEW_DESIGN:
+      name: Use New Design
+      description: Enable the modern UI design
+    TELEMETRY:
+      name: Enable Telemetry
+      description: Enable speed test result statistics (requires database)
+    PASSWORD:
+      name: Stats Password
+      description: Password to access the statistics page

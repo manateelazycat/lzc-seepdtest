@@ -100,10 +100,10 @@ async function copyLinkButtonClickHandler() {
   await navigator.clipboard.writeText(link);
   const button = document.querySelector("#copy-link");
   button.classList.add("active");
-  button.textContent = "Copied!";
+  button.textContent = __("copied");
   setTimeout(() => {
     button.classList.remove("active");
-    button.textContent = "Copy link";
+    button.textContent = __("copy-link");
   }, 3000);
 }
 
@@ -185,7 +185,7 @@ async function applyServerListJSON() {
         selectServer(bestServer);
       } else {
         alert(
-          "Can't reach any of the speedtest servers! But you're on this page. Something weird is going on with your network."
+          __("error-no-server")
         );
       }
     });
@@ -307,10 +307,10 @@ function startRenderingLoop() {
   const resultsImage = document.querySelector("#results");
 
   const buttonTexts = {
-    [INITIALIZING]: "Loading...",
-    [READY]: "Let's start",
-    [RUNNING]: "Abort",
-    [FINISHED]: "Restart",
+    [INITIALIZING]: __("btn-loading"),
+    [READY]: __("btn-start"),
+    [RUNNING]: __("btn-abort"),
+    [FINISHED]: __("btn-restart"),
   };
 
   // Show copy link button only if navigator.clipboard is available
@@ -331,9 +331,9 @@ function startRenderingLoop() {
       selectedServer.textContent = server.name;
       if (server.sponsorName) {
         if (server.sponsorURL) {
-          sponsor.innerHTML = `Sponsor: <a href="${server.sponsorURL}">${server.sponsorName}</a>`;
+          sponsor.innerHTML = `${__("sponsor-prefix")} <a href="${server.sponsorURL}">${server.sponsorName}</a>`;
         } else {
-          sponsor.textContent = `Sponsor: ${server.sponsorName}`;
+          sponsor.textContent = `${__("sponsor-prefix")} ${server.sponsorName}`;
         }
       } else {
         sponsor.innerHTML = "&nbsp;";
@@ -400,7 +400,7 @@ function startRenderingLoop() {
         privacyWarning.innerHTML = '';
 
         const connectedThrough = document.createElement('span');
-        connectedThrough.textContent = 'You are connected through:';
+        connectedThrough.textContent = __('connected-through');
   
         const ipAddress = document.createTextNode(testState.testData.clientIp);
 

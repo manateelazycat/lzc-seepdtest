@@ -9,6 +9,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no" />
 	<meta charset="UTF-8" />
 	<script type="text/javascript" src="speedtest.js"></script>
+	<script type="text/javascript" src="frontend/javascript/i18n.js"></script>
 	<script type="text/javascript">
 		function I(i) { return document.getElementById(i); }
 
@@ -166,13 +167,15 @@
 				s.abort();
 				data = null;
 				I("startStopBtn").className = "";
-				I("startStopBtn").setAttribute("aria-label", "Start");
+				I("startStopBtn").setAttribute("aria-label", __("btn-start"));
+				I("startStopBtn").textContent = __("btn-start");
 				I("server").disabled = false;
 				initUI();
 			} else {
 				//test is not running, begin
 				I("startStopBtn").className = "running";
-				I("startStopBtn").setAttribute("aria-label", "Abort");
+				I("startStopBtn").setAttribute("aria-label", __("btn-abort"));
+				I("startStopBtn").textContent = __("btn-abort");
 				I("shareArea").style.display = "none";
 				I("server").disabled = true;
 				s.onupdate = function (data) {
@@ -308,13 +311,7 @@
 			color: #FFFFFF;
 		}
 
-		#startStopBtn:before {
-			content: "Start";
-		}
 
-		#startStopBtn.running:before {
-			content: "Abort";
-		}
 
 		#serverArea {
 			margin-top: 1em;
@@ -523,36 +520,36 @@
 <body onload="initServers()">
 	<h1>LibreSpeed</h1>
 	<div id="loading" class="visible">
-		<p id="message"><span class="loadCircle"></span>Selecting a server...</p>
+		<p id="message" data-i18n="selecting-server"><span class="loadCircle"></span>Selecting a server...</p>
 	</div>
 	<div id="testWrapper" class="hidden">
-		<button id="startStopBtn" onclick="startStop()" aria-label="Start"></button><br />
-		<a class="privacy" href="#" onclick="I('privacyPolicy').style.display=''">Privacy</a>
+		<button id="startStopBtn" onclick="startStop()" aria-label="Start" data-i18n-btn></button><br />
+		<a class="privacy" href="#" onclick="I('privacyPolicy').style.display=''" data-i18n="privacy-link">Privacy</a>
 		<div id="serverArea">
-			Server: <select id="server" onchange="s.setSelectedServer(SPEEDTEST_SERVERS[this.value])"></select>
+			<span data-i18n="server-label">Server:</span> <select id="server" onchange="s.setSelectedServer(SPEEDTEST_SERVERS[this.value])"></select>
 		</div>
 		<div id="test">
 			<div class="testGroup">
 				<div class="testArea2">
-					<div class="testName">Ping</div>
+					<div class="testName" data-i18n="ping-label">Ping</div>
 					<div id="pingText" class="meterText" style="color:#AA6060"></div>
-					<div class="unit">ms</div>
+					<div class="unit" data-i18n="unit-ms">ms</div>
 				</div>
 				<div class="testArea2">
-					<div class="testName">Jitter</div>
+					<div class="testName" data-i18n="jitter-label">Jitter</div>
 					<div id="jitText" class="meterText" style="color:#AA6060"></div>
-					<div class="unit">ms</div>
+					<div class="unit" data-i18n="unit-ms">ms</div>
 				</div>
 			</div>
 			<div class="testGroup">
 				<div class="testArea">
-					<div class="testName">Download</div>
+					<div class="testName" data-i18n="download-label">Download</div>
 					<canvas id="dlMeter" class="meter"></canvas>
 					<div id="dlText" class="meterText"></div>
 					<div class="unit">Mbit/s</div>
 				</div>
 				<div class="testArea">
-					<div class="testName">Upload</div>
+					<div class="testName" data-i18n="upload-label">Upload</div>
 					<canvas id="ulMeter" class="meter"></canvas>
 					<div id="ulText" class="meterText"></div>
 					<div class="unit">Mbit/s</div>
@@ -562,57 +559,57 @@
 				<span id="ip"></span>
 			</div>
 			<div id="shareArea" style="display:none">
-				<h3>Share results</h3>
-				<p>Test ID: <span id="testId"></span></p>
+				<h3 data-i18n="share-results">Share results</h3>
+				<p><span data-i18n="test-id-prefix">Test ID:</span> <span id="testId"></span></p>
 				<input type="text" value="" id="resultsURL" readonly="readonly"
-					onclick="this.select();this.focus();this.select();document.execCommand('copy');alert('Link copied')" />
+					onclick="this.select();this.focus();this.select();document.execCommand('copy');alert(__('link-copied'))" />
 				<img src="" id="resultsImg" />
 			</div>
 		</div>
-		<a href="index.html?design=new">Try the modern design</a><br>
-		<a href="stability.html">Stability Test</a> | <a href="https://github.com/librespeed/speedtest">Source code</a>
+		<a href="index.html?design=new" data-i18n="try-modern">Try the modern design</a><br>
+		<a href="stability.html" data-i18n="stability-test">Stability Test</a> | <a href="https://github.com/librespeed/speedtest" data-i18n="source-code">Source code</a>
 	</div>
 	<div id="privacyPolicy" style="display:none">
-		<h2>Privacy Policy</h2>
-		<p>This HTML5 speed test server is configured with telemetry enabled.</p>
-		<h4>What data we collect</h4>
-		<p>
+		<h2 data-i18n="privacy-title">Privacy Policy</h2>
+		<p data-i18n="privacy-intro">This HTML5 speed test server is configured with telemetry enabled.</p>
+		<h4 data-i18n="privacy-what-header">What data we collect</h4>
+		<p data-i18n="privacy-what-desc">
 			At the end of the test, the following data is collected and stored:
 		<ul>
-			<li>Test ID</li>
-			<li>Time of testing</li>
-			<li>Test results (download and upload speed, ping and jitter)</li>
-			<li>IP address</li>
-			<li>ISP information</li>
-			<li>Approximate location (inferred from IP address, not GPS)</li>
-			<li>User agent and browser locale</li>
-			<li>Test log (contains no personal information)</li>
+			<li data-i18n="privacy-item-testid">Test ID</li>
+			<li data-i18n="privacy-item-time">Time of testing</li>
+			<li data-i18n="privacy-item-results">Test results (download and upload speed, ping and jitter)</li>
+			<li data-i18n="privacy-item-ip">IP address</li>
+			<li data-i18n="privacy-item-isp">ISP information</li>
+			<li data-i18n="privacy-item-location">Approximate location (inferred from IP address, not GPS)</li>
+			<li data-i18n="privacy-item-ua">User agent and browser locale</li>
+			<li data-i18n="privacy-item-log">Test log (contains no personal information)</li>
 		</ul>
 		</p>
-		<h4>How we use the data</h4>
-		<p>
+		<h4 data-i18n="privacy-how-header">How we use the data</h4>
+		<p data-i18n="privacy-how-desc">
 			Data collected through this service is used to:
 		<ul>
-			<li>Allow sharing of test results (sharable image for forums, etc.)</li>
-			<li>To improve the service offered to you (for instance, to detect problems on our side)</li>
+			<li data-i18n="privacy-how-item1">Allow sharing of test results (sharable image for forums, etc.)</li>
+			<li data-i18n="privacy-how-item2">To improve the service offered to you (for instance, to detect problems on our side)</li>
 		</ul>
-		No personal information is disclosed to third parties.
+		<span data-i18n="privacy-nodisclose">No personal information is disclosed to third parties.</span>
 		</p>
-		<h4>Your consent</h4>
-		<p>
+		<h4 data-i18n="privacy-consent-header">Your consent</h4>
+		<p data-i18n="privacy-consent-desc">
 			By starting the test, you consent to the terms of this privacy policy.
 		</p>
-		<h4>Data removal</h4>
-		<p>
+		<h4 data-i18n="privacy-removal-header">Data removal</h4>
+		<p data-i18n="privacy-removal-desc">
 			If you want to have your information deleted, you need to provide either the ID of the test or your IP
 			address. This is the only way to identify your data, without this information we won't be able to comply
 			with your request.<br /><br />
-			Contact this email address for all deletion requests: 
-			<a href="mailto:PUT@YOUR_EMAIL.HERE">TO BE FILLED BY DEVELOPER</a>.
+			<span data-i18n="privacy-contact">Contact this email address for all deletion requests:</span>
+			<a href="mailto:PUT@YOUR_EMAIL.HERE" data-i18n="privacy-developer">TO BE FILLED BY DEVELOPER</a>.
 		</p>
 		<br /><br />
 		<div class="closePrivacyPolicy">
-			<a class="privacy" href="#" onclick="I('privacyPolicy').style.display='none'">Close</a>
+			<a class="privacy" href="#" onclick="I('privacyPolicy').style.display='none'" data-i18n="close-privacy">Close</a>
 		</div>
 		<br />
 	</div>
