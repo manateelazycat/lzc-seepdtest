@@ -1,6 +1,6 @@
 # 网络测速 - LPK V2 元数据
 package: cloud.lazycat.app.librespeed
-version: 6.4.0
+version: 6.4.1
 name: 网络测速
 description: 一个轻量级的网络速度测试工具，支持下载、上传、Ping、抖动测试，无需 Flash、Java 或 WebSocket
 author: Federico Dossena
@@ -12,6 +12,9 @@ locales:
   zh-CN:
     name: 网络测速
     description: 一个轻量级的网络速度测试工具，支持下载、上传、Ping、抖动测试。基于 LibreSpeed 开源项目，无需 Flash、Java 或 WebSocket，兼容所有现代浏览器。
+  en:
+    name: LibreSpeed Test
+    description: A lightweight network speed test tool supporting download, upload, ping, and jitter. Based on LibreSpeed open source project, no Flash, Java, or WebSocket needed.
   en-US:
     name: LibreSpeed Test
     description: A lightweight network speed test tool supporting download, upload, ping, and jitter. Based on LibreSpeed open source project, no Flash, Java, or WebSocket needed.
