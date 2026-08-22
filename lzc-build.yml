@@ -3,4 +3,4 @@ manifest: ./lzc-manifest.yml
 pkgout: ./release
 icon: ./.logo/icon_huge.png
 envs:
-  - LPK_VERSION=6.4.8
+  - LPK_VERSION=6.4.10

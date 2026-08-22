@@ -474,17 +474,21 @@ function formatScaleLabel(mbps) {
 }
 
 /**
- * Draw tachometer scale labels around each gauge.
+ * Place tachometer labels evenly along the 180° arc, like a car dash.
  */
 function buildGaugeScales() {
-  const marks = [0, 10, 50, 100, 500, 1000, 5000];
+  const marks = [0, 10, 50, 100, 500, 1000, 10000];
+  const radius = 38;
   document.querySelectorAll(".gauge .gauge-scale").forEach((scale) => {
     if (scale.dataset.ready === "1") return;
     scale.dataset.ready = "1";
-    marks.forEach((mbps) => {
+    marks.forEach((mbps, index) => {
+      const deg = (index / (marks.length - 1)) * 180;
+      const theta = ((180 - deg) * Math.PI) / 180;
       const tick = document.createElement("span");
       tick.textContent = formatScaleLabel(mbps);
-      tick.style.setProperty("--a", `${mbpsToRotation(mbps, false)}deg`);
+      tick.style.left = `${50 + radius * Math.cos(theta)}%`;
+      tick.style.top = `${50 - radius * Math.sin(theta)}%`;
       scale.appendChild(tick);
     });
   });

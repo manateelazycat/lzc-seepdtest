@@ -159,7 +159,7 @@ div.gauge {
     background: conic-gradient(
       from 180deg,
       transparent 0 148deg,
-      rgba(255, 45, 42, 0.95) 148deg 180deg,
+      color-mix(in srgb, var(--arc-color) 95%, transparent) 148deg 180deg,
       transparent 180deg 360deg
     );
     -webkit-mask: radial-gradient(
@@ -186,25 +186,19 @@ div.gauge {
     top: 0;
     left: 0;
     width: var(--gauge-width);
-    height: calc(var(--gauge-width) / 2);
-    z-index: 3;
+    height: var(--gauge-width);
+    z-index: 8;
     overflow: visible;
 
     & > span {
       position: absolute;
-      left: 50%;
-      top: 100%;
       font-family: "Orbitron", sans-serif;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: rgba(243, 239, 230, 0.55);
-      transform-origin: 0 0;
+      color: rgba(243, 239, 230, 0.72);
       white-space: nowrap;
-      transform: rotate(calc(var(--a) - 180deg))
-        translate(calc(var(--gauge-width) * 0.34))
-        translateY(-50%)
-        rotate(calc(180deg - var(--a)));
+      transform: translate(-50%, -50%);
     }
   }
 
